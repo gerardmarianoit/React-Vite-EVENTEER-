@@ -1,0 +1,313 @@
+/* src/styles/main.css - FINAL BIG TECH DESIGN */
+
+:root {
+    /* 🎨 Color Palette */
+    --color-primary: #059669;       /* Deep Forest Green (Primary Action) */
+    --color-secondary: #2563eb;     /* Professional Blue (Highlight/Links) */
+    --color-dark: #111827;          /* Near-Black for sharp contrast */
+    --color-light: #ffffff;         /* Clean White */
+    --color-grey-bg: #f9fafb;       /* Very light, minimalist background */
+    --color-border: #e5e7eb;        /* Subtle divider color */
+    --color-subtle-text: #6b7280;   /* Secondary/Description text */
+    
+    /* Status Colors */
+    --color-danger: #ef4444;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    
+    /* 🖋️ Typography & Effects */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --border-radius-lg: 12px;       /* Larger, modern radius */
+    --border-radius-md: 6px;
+    --box-shadow-premium: 0 10px 20px rgba(0, 0, 0, 0.04), 0 3px 6px rgba(0, 0, 0, 0.05); /* Deep, soft shadow */
+}
+
+/* --- Global Reset & Base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    background-color: var(--color-grey-bg);
+    color: var(--color-dark);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased; 
+}
+h1, h2, h3 { line-height: 1.2; margin-bottom: 0.5em; font-weight: 700; }
+a { text-decoration: none; color: var(--color-secondary); transition: color 0.2s; }
+
+/* Layout Containers */
+.site-wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+.content { 
+    flex-grow: 1; 
+    padding: 40px 30px; 
+    max-width: 1400px; /* Wider content area */
+    margin: 0 auto; 
+    width: 100%; 
+}
+
+/* --- Header & Footer --- */
+.header {
+    background-color: var(--color-light); 
+    border-bottom: 1px solid var(--color-border);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.header .logo a { font-size: 1.8rem; font-weight: 800; color: var(--color-primary); }
+.header nav a, .header nav button {
+    color: var(--color-subtle-text);
+    margin-left: 25px;
+    padding: 10px 15px;
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.header nav a:hover, .header nav button:hover { background-color: #f3f4f6; color: var(--color-dark); }
+.header .nav-admin { color: var(--color-secondary) !important; }
+.header .nav-admin:hover { background-color: #eef2ff; }
+
+.footer { background-color: var(--color-dark); text-align: center; padding: 30px; color: #f9fafb; font-size: 0.9rem; }
+
+/* --- Buttons --- */
+.btn {
+    padding: 12px 28px; /* Slightly larger padding */
+    border: none;
+    cursor: pointer;
+    border-radius: var(--border-radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transition */
+    font-size: 1rem;
+}
+.btn-primary { background-color: var(--color-primary); color: white; }
+.btn-primary:hover { background-color: #047857; box-shadow: 0 8px 15px rgba(5, 150, 105, 0.4); transform: translateY(-2px); }
+.btn-secondary { background-color: var(--color-secondary); color: white; }
+.btn-secondary:hover { background-color: #1e40af; box-shadow: 0 8px 15px rgba(37, 99, 235, 0.4); transform: translateY(-2px); }
+.btn-large { padding: 16px 40px; font-size: 1.2rem; border-radius: 8px; }
+
+/* ---------------------------------------------------- */
+/* --- 🏠 Landing Page & Structure --- */
+/* ---------------------------------------------------- */
+.hero {
+    text-align: center;
+    padding: 140px 20px 120px;
+    background: linear-gradient(135deg, var(--color-light) 0%, #f0fdfa 100%); 
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-premium);
+    margin-bottom: 60px;
+}
+.hero h1 { font-size: 4rem; margin-bottom: 25px; color: var(--color-dark); font-weight: 900; }
+.hero p { font-size: 1.4rem; margin-bottom: 50px; color: var(--color-subtle-text); max-width: 900px; margin-left: auto; margin-right: auto; }
+.features h2 { text-align: center; margin-bottom: 50px; font-size: 2.5rem; font-weight: 800; color: var(--color-dark); }
+
+.feature-card {
+    padding: 35px;
+    background: var(--color-light);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-premium);
+    border-left: 5px solid var(--color-primary);
+    transition: all 0.3s;
+}
+.feature-card:hover { transform: translateY(-7px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
+.feature-card h3 { color: var(--color-dark); margin-bottom: 15px; font-size: 1.5rem; font-weight: 700; }
+
+
+/* ---------------------------------------------------- */
+/* --- 👤 Auth Pages (Forms) --- */
+/* ---------------------------------------------------- */
+.auth-page { 
+    max-width: 440px; /* Slightly wider forms */
+    margin: 80px auto; 
+}
+.auth-page h2 {
+    text-align: center;
+    color: var(--color-dark);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 800;
+}
+.form-card {
+    background: var(--color-light);
+    padding: 40px; 
+    border-radius: var(--border-radius-lg); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /* Very strong shadow for focus */
+    border: 1px solid var(--color-border); 
+}
+.form-card label { 
+    font-weight: 600; 
+    margin-top: 20px; 
+    margin-bottom: 8px;
+    color: var(--color-dark);
+    font-size: 0.95rem;
+}
+.form-card input, .form-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+.form-card input:focus, .form-card textarea:focus {
+    border-color: var(--color-secondary); 
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); /* Premium focus ring */
+}
+.form-card .btn-primary { 
+    width: 100%;
+    margin-top: 35px; 
+}
+
+/* ---------------------------------------------------- */
+/* --- 🖥️ Dashboards --- */
+/* ---------------------------------------------------- */
+
+
+.dashboard-main { 
+    flex-grow: 1; 
+    padding: 40px; 
+    background: var(--color-light); 
+    border-radius: var(--border-radius-lg); 
+    box-shadow: var(--box-shadow-premium);
+}
+.dashboard-main h1 { border-bottom: 3px solid var(--color-primary); padding-bottom: 18px; margin-bottom: 40px; font-size: 2.8rem; font-weight: 800; }
+
+/* Stat Cards */
+/* Stat Cards (REDUCED SIZE) */
+.stat-card {
+    padding: 20px; /* Reduced vertical padding */
+    border-radius: 8px; /* Slightly smaller radius */
+    box-shadow: var(--box-shadow-premium);
+    transition: transform 0.2s;
+    background: var(--color-light);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); }
+.stat-card h3 { 
+    color: var(--color-subtle-text); 
+    font-size: 0.9rem; /* Smaller title font */
+    margin-bottom: 5px; 
+    text-transform: uppercase; 
+    letter-spacing: 0.05em; 
+}
+.stat-card p { 
+    font-size: 2rem; /* Smaller main number font */
+    font-weight: 900; 
+}
+.stat-card.primary-border { border-left: 5px solid var(--color-primary); }
+.stat-card.secondary-border { border-left: 5px solid var(--color-secondary); }
+/* --- Data Tables --- */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.data-table th, .data-table td { padding: 18px 25px; text-align: left; border-bottom: 1px solid #f3f4f6; }
+.data-table th { background-color: #f7f7f7; color: var(--color-subtle-text); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
+.data-table tbody tr:hover { background-color: #fafafa; }
+
+/* Event Cards (Used in User Dashboard and Event List) */
+.event-card {
+    background: var(--color-light);
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-premium);
+    border-left: 6px solid var(--color-primary);
+    transition: transform 0.3s;
+}
+.event-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
+.event-card h3 { color: var(--color-dark); font-weight: 700; }
+.event-card p { color: var(--color-subtle-text); }
+
+
+/* --- Status Badges --- */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.status-badge.active { background-color: var(--color-primary); }
+.status-badge.complete { background-color: var(--color-secondary); }
+.status-badge.confirmed { background-color: var(--color-success); }
+.status-badge.pending-approval { background-color: var(--color-warning); }
+.status-badge.cancelled { background-color: var(--color-danger); }
+
+/* Form Success State */
+.success-box {
+    background-color: #f0fdfa !important;
+    border: 1px solid var(--color-primary) !important;
+    color: var(--color-dark) !important;
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+}
+
+/* ---------------------------------------------------- */
+/* --- ⚙️ Modal and Event Form Design (Admin CRUD) --- */
+/* ---------------------------------------------------- */
+
+/* Modal Backdrop: Dark, translucent overlay */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65); /* Darker backdrop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Modal Content: The central container */
+.modal-content {
+    background: var(--color-light);
+    padding: 40px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); /* Stronger shadow for floating effect */
+    width: 90%;
+    max-width: 550px; /* Max width for a clean look */
+    animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-dark);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 10px;
+}
+
+/* Form Styling inside Modal - inherits the form-card input styles, but we need labels */
+.modal-content form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--color-dark);
+    font-size: 0.95rem;
+}
+.modal-content form input,
+.modal-content form textarea {
+    /* Inherits styles from .form-card input, which is already professional */
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+}
+
+/* Modal Action Buttons */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 35px; /* Ample space above buttons */
+}
